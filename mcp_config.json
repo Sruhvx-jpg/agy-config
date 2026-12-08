@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "catalyst": {
+      "serverUrl": "https://catalyst.zohomcp.in/mcp/message"
+    },
+    "unityMCP": {
+      "type": "stdio",
+      "disabled": false,
+      "command": "/home/dron/.local/bin/uvx",
+      "args": [
+        "--from",
+        "mcpforunityserver==10.3.0",
+        "mcp-for-unity",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

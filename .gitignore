@@ -1,0 +1,21 @@
+# Exclude runtime, node binaries, and machine-local state
+1/
+sidecars/
+projects/
+config.json
+.migrated
+*.log
+*.bak
+.cache/
+.DS_Store
+node_modules/
+**/node_modules/
+
+# Exclude personal rules, local overlays, and secrets
+rules/active-projects.md
+AGENTS.local.md
+*.local.md
+*.env
+*.env.*
+auth.json
+mcp-auth.json
