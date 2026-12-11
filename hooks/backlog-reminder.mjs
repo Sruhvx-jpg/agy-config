@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * SessionStart hook: Backlog Reminder
- * Reads ~/.pi/agent/backlog.json and surfaces pending tasks at session startup.
+ * Reads ~/.gemini/config/backlog.json and surfaces pending tasks at session startup.
  */
 
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 
-const BACKLOG_FILE = path.join(os.homedir(), ".pi/agent/backlog.json");
+const BACKLOG_FILE = path.join(os.homedir(), ".gemini/config/backlog.json");
 
 let items = [];
 try {

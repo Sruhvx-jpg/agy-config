@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
  * PreToolUse hook for run_command: CFPD Pre-Commit Guard
- * Exact port of ~/.pi/agent/extensions/cfpd-guard.ts
  *
- * Intercepts `git commit` in repos where `cfpd: true` in ~/.pi/agent/repo-flags.json,
- * executes ~/.pi/agent/bin/cfpd-scanner --json, and blocks commit if PII/secrets are found.
+ * Intercepts `git commit` in repos where `cfpd: true` in ~/.gemini/config/repo-flags.json,
+ * executes ~/.gemini/config/scripts/cfpd-scanner --json, and blocks commit if PII/secrets are found.
  */
 
 import * as cp from "node:child_process";
@@ -13,8 +12,9 @@ import * as os from "node:os";
 import * as path from "node:path";
 
 const HOME = os.homedir();
-const REPO_FLAGS_FILE = path.join(HOME, ".pi/agent/repo-flags.json");
-const SCANNER_BIN = path.join(HOME, ".pi/agent/bin/cfpd-scanner");
+const AGY_CONFIG_DIR = path.join(HOME, ".gemini/config");
+const REPO_FLAGS_FILE = path.join(AGY_CONFIG_DIR, "repo-flags.json");
+const SCANNER_BIN = path.join(AGY_CONFIG_DIR, "scripts/cfpd-scanner");
 
 function getGitRoot(cwd) {
   try {

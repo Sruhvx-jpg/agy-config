@@ -7,6 +7,6 @@ description: List local git repositories with active branch, dirty status, and C
 
 Run:
 ```bash
-node ~/.gemini/config/scripts/pi-tools.mjs repos <optional query>
+node ~/.gemini/config/scripts/agy-tools.mjs repos <optional query>
 ```
 Present the output compactly.

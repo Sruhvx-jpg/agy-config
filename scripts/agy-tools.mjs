@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Shared CLI helper for Antigravity CLI slash-command skills:
- *   cfpd       - toggle/status/scan CFPD pre-commit guard (shared ~/.pi/agent/repo-flags.json)
- *   reviewcode - toggle/status code review gate (shared ~/.pi/agent/repo-flags.json)
+ *   cfpd       - toggle/status/scan CFPD pre-commit guard (~/.gemini/config/repo-flags.json)
+ *   reviewcode - toggle/status code review gate (~/.gemini/config/repo-flags.json)
  *   repos      - list all local git repos with branch, dirty status, and active flags
- *   backlog    - list/add/rm/clear backlog items (shared ~/.pi/agent/backlog.json)
+ *   backlog    - list/add/rm/clear backlog items (~/.gemini/config/backlog.json)
  */
 
 import * as cp from "node:child_process";
@@ -13,11 +13,11 @@ import * as os from "node:os";
 import * as path from "node:path";
 
 const HOME = os.homedir();
-const PI_AGENT_DIR = path.join(HOME, ".pi/agent");
-const REPO_FLAGS_FILE = path.join(PI_AGENT_DIR, "repo-flags.json");
-const BACKLOG_FILE = path.join(PI_AGENT_DIR, "backlog.json");
-const SCANNER_BIN = path.join(PI_AGENT_DIR, "bin/cfpd-scanner");
-const HOOK_TAG = "# CFPD Pre-Commit Guard (Installed by Pi cfpd-guard)";
+const AGY_CONFIG_DIR = path.join(HOME, ".gemini/config");
+const REPO_FLAGS_FILE = path.join(AGY_CONFIG_DIR, "repo-flags.json");
+const BACKLOG_FILE = path.join(AGY_CONFIG_DIR, "backlog.json");
+const SCANNER_BIN = path.join(AGY_CONFIG_DIR, "scripts/cfpd-scanner");
+const HOOK_TAG = "# CFPD Pre-Commit Guard (Installed by agy cfpd-guard)";
 
 function loadJson(file, fallback) {
   try {
@@ -247,6 +247,6 @@ if (cmd === "repos") {
     console.log("Backlog cleared");
   }
 } else {
-  console.error("Usage: pi-tools.mjs <repos|cfpd|reviewcode|backlog> [args...]");
+  console.error("Usage: agy-tools.mjs <repos|cfpd|reviewcode|backlog> [args...]");
   process.exit(1);
 }

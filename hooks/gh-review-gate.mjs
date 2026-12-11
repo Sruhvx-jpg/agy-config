@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
  * PreToolUse hook for run_command: GitHub Review Gate
- * Exact port of ~/.pi/agent/extensions/gh-review-gate.ts
  *
  * Deny-by-default whitelist: read-only `gh` commands pass untouched.
  * Any mutating `gh` command returns `force_ask` with parsed action/target/title preview.

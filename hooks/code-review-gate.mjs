@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
  * PreToolUse hook for edit_file|write_file: Code Review Gate
- * Exact port of ~/.pi/agent/extensions/code-review-gate.ts
  *
  * Checks if the target file belongs to a git repo with `reviewCode: true`
- * in ~/.pi/agent/repo-flags.json. If enabled, returns `force_ask` so agy CLI
+ * in ~/.gemini/config/repo-flags.json. If enabled, returns `force_ask` so agy CLI
  * opens its interactive diff review gate before applying edits.
  */
 
@@ -14,7 +13,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 
 const HOME = os.homedir();
-const REPO_FLAGS_FILE = path.join(HOME, ".pi/agent/repo-flags.json");
+const REPO_FLAGS_FILE = path.join(HOME, ".gemini/config/repo-flags.json");
 
 function getGitRoot(dir) {
   let probe = dir;

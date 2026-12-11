@@ -3,6 +3,8 @@
 sidecars/
 projects/
 config.json
+backlog.json
+repo-flags.json
 .migrated
 *.log
 *.bak
