@@ -39,15 +39,50 @@ Follow these steps in order before you draft or submit a PR:
 * Keep the title to 72 characters or fewer.
 * Cut vague filler words (*improve*, *various*, *cleanup*, *misc*).
 
-### Body Layout (Top-Down)
-If the repository provides a PR template, fill its headings and checkboxes first.
-Otherwise, use these sections in top-down order:
+### Template Priority (Repo Template First)
+1. **Check the repository first**: Look for `.github/PULL_REQUEST_TEMPLATE.md`, `.github/PULL_REQUEST_TEMPLATE/*.md`, or `PULL_REQUEST_TEMPLATE.md`.
+2. **Subscribe to the repository template**: If a template exists, use its exact headings, sections, and checklists. Fill every required item instead of inventing a conflicting layout.
+3. **Fallback to the Base PR Template**: If the repository has no PR template, use the base template below.
 
-1. **Summary**: State what changes and why in 1 to 3 short sentences.
-2. **Problem / Bottleneck**: Name the exact file, symbol, concrete data unit, and failure or cost trace.
-3. **Changes**: List each code change vertically in one concise bullet.
-4. **Proof / Benchmarks**: Include exact before-and-after measurements, profiler lines, or repro steps when applicable.
-5. **Verification**: List the exact test, race, and lint commands that passed on the final commit.
+### Base PR Template (Fallback Only)
+
+```markdown
+## Summary
+<!-- 1 to 3 sentences: what changes and why (active voice, <= 25 words each). -->
+
+## Problem / Motivation
+<!-- Exact file, symbol, concrete data unit, and failure chain or cost trace. -->
+
+## Changes
+<!-- Top-down vertical bullets. Each bullet pairs one concrete change with its runtime effect. -->
+- `<path/file>` (`<symbol>`): <what changed and why it resolves the problem>.
+
+## Proof / Benchmarks
+<!-- Before-and-after numbers, profiler lines, or repro steps. Delete this section if not applicable. -->
+
+## Verification
+<!-- Exact commands run on the final commit and their observed results. -->
+- `<command>` — PASS
+```
+
+### How to Explain Changes (Structured & Coupled)
+Keep the PR narrative tightly coupled so a reviewer traces every line of diff back to one clear reason:
+
+1. **Couple Cause -> Change -> Proof 1-to-1**: Every bullet under `Changes` must tie directly to a defect or bottleneck in `Problem / Motivation` and a check in `Verification`. Never leave orphan changes unexplained.
+2. **Order Top-Down by Call Flow, Not File Alphabet**: Start at the entry point or public boundary, then move to the coordinator, leaf helper, and tests.
+3. **Pair Symbol + Concrete Effect**: Name the exact file and symbol, then state the runtime result. Never write vague file summaries (for example, `Updated buffered.go`).
+4. **Group Related Edits Together**: Bundle tightly linked edits under one bullet (for example, one new field and its four write sites) instead of five repetitive bullets.
+5. **Enforce Single-Scope Coupling**: One PR solves one cohesive problem. If an edit does not connect to the stated problem, split it into a separate PR.
+
+#### Concrete Before / After (Explaining Changes)
+* **Before (Uncoupled File Dump):**
+  * Updated `banyand/queue/buffered.go` with new fields and refactored `hold` and `take`.
+  * Added some tests in `banyand/queue/buffered_test.go`.
+* **After (Top-Down, Symbol-Scoped, Coupled to Cause & Proof):**
+  * `banyand/queue/buffered.go` (`consume`, `holdAndReady`): Track `heldBytes` incrementally and merge `hold` and `batchReady` into one lock to remove the $O(N^2)$ scan and duplicate lock per log line.
+  * `banyand/queue/buffered.go` (`take`, `deliver`): Copy batch pointers into a reusable `taking` slice, shift remaining items to index 0, and clear vacated slots to drop steady-state heap allocations to `0 B/op`.
+  * `banyand/queue/buffered.go` (`deliver`): Re-check `p.abandoned` under `p.mu` before retry prepend so shutdown settles retried items instead of stranding them in `p.held`.
+  * `banyand/queue/buffered_test.go`: Add `TestHeldBytesInvariant`, `TestTakeClearsAndRewindsHeld`, `TestDeliverRetryAfterAbandonSettlesKeep`, and `BenchmarkHoldAndReady`.
 
 ### ASD-STE100 Prose Caps
 Apply these hard limits to all PR prose:
@@ -162,8 +197,9 @@ Follow this exact review loop before submission:
 ## 5. Verification Gate (Before Output)
 
 * [ ] Diff matches `git diff <base>...HEAD` with zero unverified claims?
-* [ ] Repository PR template (`.github/PULL_REQUEST_TEMPLATE.md`) checked and respected?
-* [ ] Top-down order preserved (Summary -> Problem/Bottleneck -> Changes -> Proof -> Verification)?
+* [ ] Repository PR template checked first (and used verbatim if present; Base PR Template used only as fallback)?
+* [ ] Changes explained top-down by call flow, pairing exact file/symbol with concrete runtime effect?
+* [ ] Every change coupled 1-to-1 to a stated problem and a verification step (zero orphan edits)?
 * [ ] Procedural sentences <= 20 words and descriptive sentences <= 25 words?
 * [ ] Zero semicolons (`;`), zero `-ing` progressive verbs, zero perfect tenses, active voice used?
 * [ ] Noun clusters <= 3 words (or broken cleanly with prepositions/hyphens)?
