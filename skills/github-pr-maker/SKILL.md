@@ -56,10 +56,10 @@ Follow these steps in order before you draft or submit a PR:
 
 ## Changes
 <!-- Top-down vertical bullets. Each bullet pairs one concrete change with its runtime effect. -->
-- `<path/file>` (`<symbol>`): <what changed and why it resolves the problem>.
+- `<symbol>`: <what changed and why it resolves the problem>.
 
 ## Proof / Benchmarks
-<!-- Before-and-after numbers, profiler lines, or repro steps. Delete this section if not applicable. -->
+<!-- One line only: from X to Y, plus the tool or command that measured it. Delete if not applicable. -->
 
 ## Verification
 <!-- Exact commands run on the final commit and their observed results. -->
@@ -71,9 +71,12 @@ Keep the PR narrative tightly coupled so a reviewer traces every line of diff ba
 
 1. **Couple Cause -> Change -> Proof 1-to-1**: Every bullet under `Changes` must tie directly to a defect or bottleneck in `Problem / Motivation` and a check in `Verification`. Never leave orphan changes unexplained.
 2. **Order Top-Down by Call Flow, Not File Alphabet**: Start at the entry point or public boundary, then move to the coordinator, leaf helper, and tests.
-3. **Pair Symbol + Concrete Effect**: Name the exact file and symbol, then state the runtime result. Never write vague file summaries (for example, `Updated buffered.go`).
+3. **Pair Symbol + Concrete Effect**: Name the exact symbol and state its runtime result. Never write vague file summaries (for example, `Updated buffered.go`).
 4. **Group Related Edits Together**: Bundle tightly linked edits under one bullet (for example, one new field and its four write sites) instead of five repetitive bullets.
 5. **Enforce Single-Scope Coupling**: One PR solves one cohesive problem. If an edit does not connect to the stated problem, split it into a separate PR.
+6. **Mention Each File Once (or Less)**: Name a file path once in the summary or section header, never on every bullet. Refer to functions or types after that.
+7. **Keep Benchmarks to One Line**: Do not paste large tables or deep profiler dumps. Write one line stating how numbers moved from X to Y and which tool measured it.
+8. **Use Natural Headings**: Never print internal labels like `(Top-Down)` in PR headings.
 
 ### ASD-STE100 Prose Caps
 Follow [documentation/SKILL.md](../documentation/SKILL.md) as the authoritative prose standard. Quick caps:
