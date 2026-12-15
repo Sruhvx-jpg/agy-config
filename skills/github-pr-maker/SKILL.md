@@ -74,7 +74,7 @@ Keep the PR narrative tightly coupled so a reviewer traces every line of diff ba
 3. **Pair Symbol + Concrete Effect**: Name the exact symbol and state its runtime result. Never write vague file summaries (for example, `Updated buffered.go`).
 4. **Group Related Edits Together**: Bundle tightly linked edits under one bullet (for example, one new field and its four write sites) instead of five repetitive bullets.
 5. **Enforce Single-Scope Coupling**: One PR solves one cohesive problem. If an edit does not connect to the stated problem, split it into a separate PR.
-6. **Mention Each File Once (or Less)**: Name a file path once in the summary or section header, never on every bullet. Refer to functions or types after that.
+6. **Omit Raw File Paths**: Never list raw file paths or filenames in PR prose—reviewers already see changed files in the diff. Refer to functions, types, and symbols directly. If a repository template explicitly requires commit permalinks, link the symbol name (for example, `[store.Enqueue](...)`) instead of printing paths.
 7. **Keep Benchmarks to One Line**: Do not paste large tables or deep profiler dumps. Write one line stating how numbers moved from X to Y and which tool measured it.
 8. **Use Natural Headings**: Never print internal labels like `(Top-Down)` in PR headings.
 
@@ -126,7 +126,7 @@ Follow this exact review loop before submission:
 
 * [ ] Diff matches `git diff <base>...HEAD` with zero unverified claims?
 * [ ] Repository PR template checked first (and used verbatim if present; Base PR Template used only as fallback)?
-* [ ] Changes explained top-down by call flow, pairing exact file/symbol with concrete runtime effect?
+* [ ] Changes explained top-down by call flow, pairing exact symbols with concrete runtime effects (zero raw file paths in prose)?
 * [ ] Every change coupled 1-to-1 to a stated problem and a verification step (zero orphan edits)?
 * [ ] Procedural sentences <= 20 words and descriptive sentences <= 25 words?
 * [ ] Zero semicolons (`;`), zero `-ing` progressive verbs, zero perfect tenses, active voice used?
