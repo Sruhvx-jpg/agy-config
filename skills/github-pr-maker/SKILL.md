@@ -74,7 +74,7 @@ Keep the PR narrative tightly coupled so a reviewer traces every line of diff ba
 3. **Pair Symbol + Concrete Effect**: Name the exact symbol and state its runtime result. Never write vague file summaries (for example, `Updated buffered.go`).
 4. **Group Related Edits Together**: Bundle tightly linked edits under one bullet (for example, one new field and its four write sites) instead of five repetitive bullets.
 5. **Enforce Single-Scope Coupling**: One PR solves one cohesive problem. If an edit does not connect to the stated problem, split it into a separate PR.
-6. **Omit Raw File Paths**: Never list raw file paths or filenames in PR prose—reviewers already see changed files in the diff. Refer to functions, types, and symbols directly. If a repository template explicitly requires commit permalinks, link the symbol name (for example, `[store.Enqueue](...)`) instead of printing paths.
+6. **Omit Raw File Paths & Permalink URLs**: Never list raw file paths, filenames, or verbose GitHub blob permalink URLs in PR prose—reviewers already know their codebase and see changed files in the diff. Refer to functions, types, and symbols directly.
 7. **Keep Benchmarks to One Line**: Do not paste large tables or deep profiler dumps. Write one line stating how numbers moved from X to Y and which tool measured it.
 8. **Use Natural Headings**: Never print internal labels like `(Top-Down)` in PR headings.
 
